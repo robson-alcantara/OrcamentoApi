@@ -4,26 +4,26 @@ using OrcamentoApi.Domain.Entities;
 
 namespace OrcamentoApi.Infrastructure.Persistence.Configurations;
 
-public sealed class OrcamentoItemConfiguration : IEntityTypeConfiguration<OrcamentoItem>
+public sealed class BudgetItemConfiguration : IEntityTypeConfiguration<BudgetItem>
 {
-    public void Configure(EntityTypeBuilder<OrcamentoItem> builder)
+    public void Configure(EntityTypeBuilder<BudgetItem> builder)
     {
-        builder.ToTable("OrcamentoItem");
+        builder.ToTable("BudgetItem");
 
         builder.HasKey(x => x.Id);
 
-        builder.Property(x => x.Descricao)
+        builder.Property(x => x.Description)
             .HasMaxLength(200)
             .IsRequired();
 
-        builder.Property(x => x.Quantidade)
+        builder.Property(x => x.Quantity)
             .IsRequired();
 
-        builder.Property(x => x.ValorUnitario)
+        builder.Property(x => x.UnitPrice)
             .HasPrecision(18, 2)
             .IsRequired();
 
-        builder.Property(x => x.ValorTotal)
+        builder.Property(x => x.TotalAmount)
             .HasPrecision(18, 2)
             .IsRequired();
     }

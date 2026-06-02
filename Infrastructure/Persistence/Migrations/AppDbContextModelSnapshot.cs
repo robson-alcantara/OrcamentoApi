@@ -22,19 +22,19 @@ namespace OrcamentoApi.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("OrcamentoApi.Domain.Entities.Orcamento", b =>
+            modelBuilder.Entity("OrcamentoApi.Domain.Entities.Budget", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<int>("ClienteId")
+                    b.Property<int>("ClientId")
                         .HasColumnType("int");
 
-                    b.Property<DateTime>("DataCriacao")
+                    b.Property<DateTime?>("CompletedAt")
                         .HasColumnType("datetime2");
 
-                    b.Property<DateTime?>("DataFinalizacao")
+                    b.Property<DateTime>("CreatedAt")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Status")
@@ -42,62 +42,62 @@ namespace OrcamentoApi.Infrastructure.Persistence.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<decimal>("ValorTotal")
+                    b.Property<decimal>("TotalAmount")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<int>("VeiculoId")
+                    b.Property<int>("VehicleId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Orcamento", (string)null);
+                    b.ToTable("Budget", (string)null);
                 });
 
-            modelBuilder.Entity("OrcamentoApi.Domain.Entities.OrcamentoItem", b =>
+            modelBuilder.Entity("OrcamentoApi.Domain.Entities.BudgetItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("Descricao")
+                    b.Property<Guid>("BudgetId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
                         .IsRequired()
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
-                    b.Property<Guid>("OrcamentoId")
-                        .HasColumnType("uniqueidentifier");
-
-                    b.Property<int>("Quantidade")
+                    b.Property<int>("Quantity")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("ValorTotal")
+                    b.Property<decimal>("TotalAmount")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
-                    b.Property<decimal>("ValorUnitario")
+                    b.Property<decimal>("UnitPrice")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("OrcamentoId");
+                    b.HasIndex("BudgetId");
 
-                    b.ToTable("OrcamentoItem", (string)null);
+                    b.ToTable("BudgetItem", (string)null);
                 });
 
-            modelBuilder.Entity("OrcamentoApi.Domain.Entities.OrcamentoItem", b =>
+            modelBuilder.Entity("OrcamentoApi.Domain.Entities.BudgetItem", b =>
                 {
-                    b.HasOne("OrcamentoApi.Domain.Entities.Orcamento", null)
-                        .WithMany("Itens")
-                        .HasForeignKey("OrcamentoId")
+                    b.HasOne("OrcamentoApi.Domain.Entities.Budget", null)
+                        .WithMany("Items")
+                        .HasForeignKey("BudgetId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("OrcamentoApi.Domain.Entities.Orcamento", b =>
+            modelBuilder.Entity("OrcamentoApi.Domain.Entities.Budget", b =>
                 {
-                    b.Navigation("Itens");
+                    b.Navigation("Items");
                 });
 #pragma warning restore 612, 618
         }
